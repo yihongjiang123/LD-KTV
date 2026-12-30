@@ -52,7 +52,7 @@
     <string name="verify">校验</string>
     <string name="qr_login">扫码登录</string>
     <string name="web_cookie">网页填 Cookie</string>
-    <string name="disclaimer">音源数据来自 5sing / 网易云网页版接口，非官方接口，可能出现失效或被风控；仅本机自用，不提供音源导出、下载或分发。</string>
+    <string name="disclaimer">界面与交互逻辑参考【麦动 KTV】项目（已获原作者许可），播放内核与核心功能为独立实现。音源与 MV 数据来自 5sing / 网易云 / 酷狗 / B 站网页接口，非官方接口，可能出现失效或被风控；仅本机自用，不提供音源导出、下载或分发。</string>
     <string name="ime">系统输入法</string>
     <string name="ime_title">用系统输入法输入</string>
     <string name="search_action">搜索</string>
