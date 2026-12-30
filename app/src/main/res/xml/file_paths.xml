@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 更新 APK 只从私有 cache/updates 目录共享出去 -->
+<paths>
+    <cache-path
+        name="updates"
+        path="updates/" />
+</paths>

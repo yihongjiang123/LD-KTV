@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K 歌播放页：顶部欢迎跑马灯 + 右上扫码二维码 + 左侧待唱队列 + 开场气泡 + 歌词 + 底部控制条 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/playerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+    <!-- MV/动态背景画面：垫在歌词与信息条下面，静音循环；用 SurfaceView 降低老电视合成开销 -->
+    <SurfaceView
+        android:id="@+id/videoSurface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="invisible" />
+
+    <!-- 歌词：两句，左上（当前句，渐变跟唱）+ 右下（下一句）；底部让出控制条，顶部让出跑马灯 -->
+    <com.ld.ktv.player.LyricsView
+        android:id="@+id/lyricsView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingStart="@dimen/page_pad"
+        android:paddingTop="96dp"
+        android:paddingEnd="@dimen/page_pad"
+        android:paddingBottom="128dp" />
+
+    <!-- 顶部欢迎跑马灯：屏幕居中一条，从右往左滚动，含歌名不含歌手 -->
+    <com.ld.ktv.ui.MarqueeTextView
+        android:id="@+id/tvMarquee"
+        android:layout_width="440dp"
+        android:layout_height="44dp"
+        android:layout_gravity="top|center_horizontal"
+        android:focusable="true"
+        android:layout_marginTop="12dp"
+        android:gravity="start|center_vertical"
+        android:maxLines="1"
+        android:scrollHorizontally="true"
+        android:singleLine="true"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_caption" />
+
+    <!-- 手机扫码点歌：常驻右上角，小尺寸 -->
+    <ImageView
+        android:id="@+id/ivPlayerQr"
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="@dimen/page_pad"
+        android:alpha="0.92"
+        android:background="@color/white"
+        android:contentDescription="@string/scan_order"
+        android:padding="8dp"
+        android:scaleType="fitCenter" />
+
+    <!-- 待唱队列：右侧上下居中，白色 5 行"原唱-歌名"，无框，显示 10 秒后消失 -->
+    <LinearLayout
+        android:id="@+id/queuePanel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="32dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvQueueTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="歌曲列表"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/queueRows"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/tvQueueTip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_caption"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 开场气泡：5 个蓝色圆形倒计时泡贴在第一句歌词（左上槽）上方，从右往左逐个消失，进唱消失 -->
+    <LinearLayout
+        android:id="@+id/welcomeBubble"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|bottom"
+        android:layout_marginStart="80dp"
+        android:layout_marginBottom="195dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/countRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView android:layout_width="30dp" android:layout_height="30dp"
+                android:layout_marginEnd="6dp" android:background="@drawable/bg_count_circle"
+                android:gravity="center" android:textColor="@color/white"
+                android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="30dp" android:layout_height="30dp"
+                android:layout_marginEnd="6dp" android:background="@drawable/bg_count_circle"
+                android:gravity="center" android:textColor="@color/white"
+                android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="30dp" android:layout_height="30dp"
+                android:layout_marginEnd="6dp" android:background="@drawable/bg_count_circle"
+                android:gravity="center" android:textColor="@color/white"
+                android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="30dp" android:layout_height="30dp"
+                android:layout_marginEnd="6dp" android:background="@drawable/bg_count_circle"
+                android:gravity="center" android:textColor="@color/white"
+                android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="30dp" android:layout_height="30dp"
+                android:background="@drawable/bg_count_circle"
+                android:gravity="center" android:textColor="@color/white"
+                android:textSize="12sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvWelcome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_playbar"
+            android:gravity="center"
+            android:paddingStart="40dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="40dp"
+            android:paddingBottom="22dp"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_body" />
+    </LinearLayout>
+
+    <!-- 状态面板：加载 / 失败，同一时刻只会有这一组可见 -->
+    <LinearLayout
+        android:id="@+id/statusPanel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_playbar"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="34dp"
+        android:paddingTop="26dp"
+        android:paddingEnd="34dp"
+        android:paddingBottom="24dp">
+
+        <ImageView
+            android:id="@+id/ivStatus"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:alpha="0.9"
+            android:contentDescription="@string/now_playing"
+            android:src="@drawable/ic_music"
+            android:tint="@color/ice" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_body" />
+
+        <TextView
+            android:id="@+id/tvStatusDetail"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:textColor="@color/text_hint"
+            android:textSize="@dimen/text_caption" />
+
+        <LinearLayout
+            android:id="@+id/statusActions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnRetry"
+                style="@style/TopChip"
+                android:text="@string/retry" />
+
+            <TextView
+                android:id="@+id/btnChangeSong"
+                style="@style/TopChip"
+                android:layout_marginStart="8dp"
+                android:text="@string/change_song" />
+
+            <TextView
+                android:id="@+id/btnLogin"
+                style="@style/TopChip"
+                android:layout_marginStart="8dp"
+                android:text="@string/login" />
+
+            <TextView
+                android:id="@+id/btnLeave"
+                style="@style/TopChip"
+                android:layout_marginStart="8dp"
+                android:text="@string/back" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 底部控制条（整组保留，含框） -->
+    <HorizontalScrollView
+        android:id="@+id/controlBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_control_bar"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/control_h"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/page_pad"
+            android:paddingEnd="@dimen/page_pad">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/volume"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_caption" />
+
+            <SeekBar
+                android:id="@+id/volumeBar"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:max="100" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@color/divider" />
+
+            <TextView
+                android:id="@+id/btnKeyDown"
+                style="@style/BarAction"
+                android:text="−key" />
+
+            <TextView
+                android:id="@+id/tvKey"
+                android:layout_width="56dp"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="@color/ice"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/btnKeyUp"
+                style="@style/BarAction"
+                android:text="+key" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@color/divider" />
+
+            <TextView
+                android:id="@+id/btnSwitchTrack"
+                style="@style/BarAction"
+                android:text="@string/accompaniment" />
+
+            <TextView
+                android:id="@+id/btnSkipNext"
+                style="@style/BarAction"
+                android:drawableStart="@drawable/ic_skip"
+                android:drawablePadding="4dp"
+                android:text="@string/next_song" />
+
+            <TextView
+                android:id="@+id/btnPlayPause"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/btn_pink"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="76dp"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="@string/pause"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+    </HorizontalScrollView>
+</FrameLayout>

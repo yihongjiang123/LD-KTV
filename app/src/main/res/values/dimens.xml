@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 手机（默认）：紧凑 -->
+    <dimen name="page_pad">18dp</dimen>
+    <dimen name="page_pad_v">16dp</dimen>
+    <dimen name="scroll_pad_bottom">36dp</dimen>
+
+    <dimen name="text_title">22sp</dimen>
+    <dimen name="text_section">16sp</dimen>
+    <dimen name="text_body">15sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+
+    <dimen name="row_h">60dp</dimen>
+    <dimen name="key_h">42dp</dimen>
+    <dimen name="control_h">46dp</dimen>
+    <dimen name="gap">10dp</dimen>
+    <dimen name="radius">6dp</dimen>
+    <dimen name="focus_stroke">2dp</dimen>
+</resources>

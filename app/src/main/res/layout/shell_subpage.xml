@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  子页面共享框架：左 MV 窗 + 右侧顶栏胶囊 / 状态行 / 面包屑 / 内容区 / 分页器。
+  各 Activity 通过 shellLeftBody 放左侧键盘或分类网格，shellContent 放右侧列表。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/page_pad"
+    android:paddingTop="@dimen/page_pad_v"
+    android:paddingEnd="@dimen/page_pad"
+    android:paddingBottom="@dimen/page_pad_v">
+
+    <!-- 左：MV 黑窗 + 左侧 body（键盘 / 分类网格） -->
+    <LinearLayout
+        android:id="@+id/shellLeftPane"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.0"
+        android:orientation="vertical"
+        android:layout_marginEnd="10dp">
+
+        <!-- MV 窗口：参考比例，约占左栏四成高度；待机纯黑，跑马灯压顶层 -->
+        <FrameLayout
+            android:id="@+id/shellMvWindow"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.75"
+            android:background="@drawable/mv_window_idle">
+
+            <!-- MV 窗内顶部跑马灯：当前 / 下一首，长文字从右往左滚动；贴窗最顶端 -->
+            <com.ld.ktv.ui.MarqueeTextView
+                android:id="@+id/shellStatus"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:gravity="start|center_vertical"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_body" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/shellLeftBody"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.45"
+            android:layout_marginTop="10dp" />
+    </LinearLayout>
+
+    <!-- 右：操作区 + 内容 + 分页 -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.3"
+        android:orientation="vertical">
+
+        <!-- 顶栏胶囊 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/shellBarQueue"
+                style="@style/BarAction"
+                android:text="@string/tab_ordered" />
+
+            <TextView
+                android:id="@+id/shellBarAccomp"
+                style="@style/BarAction"
+                android:text="@string/accompaniment" />
+
+            <TextView
+                android:id="@+id/shellBarSkip"
+                style="@style/BarAction"
+                android:text="@string/next_song" />
+
+            <TextView
+                android:id="@+id/shellBarPlay"
+                style="@style/BarAction"
+                android:text="@string/play_now" />
+
+            <TextView
+                android:id="@+id/shellBarReplay"
+                style="@style/BarAction"
+                android:text="@string/replay" />
+
+            <TextView
+                android:id="@+id/shellBarTune"
+                style="@style/BarAction"
+                android:text="@string/tune" />
+        </LinearLayout>
+
+        <!-- 面包屑行：<主页 / 标题 … 切换 … 返回 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/shellCrumbHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_back"
+                android:drawablePadding="4dp"
+                android:text="@string/crumb_home"
+                android:textColor="@color/ice"
+                android:textSize="@dimen/text_section"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="/"
+                android:textColor="@color/text_hint" />
+
+            <TextView
+                android:id="@+id/shellCrumbTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_section"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/shellToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_pill"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/shellBack"
+                style="@style/TopChip"
+                android:layout_marginStart="8dp"
+                android:drawableStart="@drawable/ic_back"
+                android:drawablePadding="6dp"
+                android:text="@string/back" />
+        </LinearLayout>
+
+        <!-- 内容面板 -->
+        <FrameLayout
+            android:id="@+id/shellContent"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1" />
+
+        <!-- 分页器 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/shellPageInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/shellPrev"
+                style="@style/TopChip"
+                android:layout_marginStart="16dp"
+                android:text="@string/page_prev" />
+
+            <TextView
+                android:id="@+id/shellNext"
+                style="@style/TopChip"
+                android:layout_marginStart="8dp"
+                android:text="@string/page_next" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/page_pad"
+        android:paddingTop="@dimen/page_pad_v"
+        android:paddingEnd="@dimen/page_pad"
+        android:paddingBottom="@dimen/page_pad_v">
+
+        <!-- 顶栏：logo + 品牌；右侧播放状态胶囊组 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- 顶栏标志：与桌面图标一致的新版蓝紫频谱图标 -->
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitCenter"
+                android:src="@drawable/app_icon" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:gravity="start"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.08"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="让客厅也能变成KTV！"
+                    android:textColor="@color/text_hint"
+                    android:textSize="@dimen/text_caption" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/btnBarQueue"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/btn_pink"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/queue_count_zero"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_caption"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnBarAccomp"
+                style="@style/BarAction"
+                android:text="@string/accompaniment" />
+
+            <TextView
+                android:id="@+id/btnBarSkip"
+                style="@style/BarAction"
+                android:text="@string/next_song" />
+
+            <TextView
+                android:id="@+id/btnBarPause"
+                style="@style/BarAction"
+                android:text="@string/pause" />
+
+            <TextView
+                android:id="@+id/btnBarReplay"
+                style="@style/BarAction"
+                android:text="@string/replay" />
+
+            <TextView
+                android:id="@+id/btnBarTune"
+                style="@style/BarAction"
+                android:text="@string/tune" />
+        </LinearLayout>
+
+        <!-- 主体：左 MV 窗 + 三卡；中列四卡；右竖幅海报 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <!-- 左：跑马灯条 + 播放面板 + 常唱/收藏/分类 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.5"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:id="@+id/cardNowPlaying"
+                    style="@style/HomeCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1.45"
+                    android:background="@drawable/mv_window_idle">
+
+                    <!-- 跑马灯：压在 MV 黑窗顶部，白色字，不外扩成独立条 -->
+                    <com.ld.ktv.ui.MarqueeTextView
+                        android:id="@+id/tvHomeMarquee"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_gravity="top|start"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:gravity="start|center_vertical"
+                        android:maxLines="1"
+                        android:text="@string/now_playing_none"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_body" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.8"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/cardRecent"
+                        style="@style/HomeCard"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tile_green">
+
+                        <TextView
+                            style="@style/HomeCardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:paddingStart="16dp"
+                            android:paddingTop="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="@string/recent_sing" />
+
+                        <TextView
+                            android:id="@+id/tvCardRecentSub"
+                            style="@style/HomeCardSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:paddingStart="16dp"
+                            android:paddingTop="40dp"
+                            android:paddingEnd="12dp"
+                            android:text="@string/card_recent_sub_empty" />
+
+                        <ImageView
+                            style="@style/HomeCardIcon"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="bottom|end"
+                            android:layout_margin="12dp"
+                            android:contentDescription="@string/recent_sing"
+                            android:src="@drawable/ic_clock" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/cardFav"
+                        style="@style/HomeCard"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tile_violet">
+
+                        <TextView
+                            style="@style/HomeCardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:paddingStart="16dp"
+                            android:paddingTop="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="@string/favorites" />
+
+                        <TextView
+                            android:id="@+id/tvCardFavSub"
+                            style="@style/HomeCardSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:paddingStart="16dp"
+                            android:paddingTop="40dp"
+                            android:paddingEnd="12dp"
+                            android:text="@string/card_fav_sub_empty" />
+
+                        <ImageView
+                            style="@style/HomeCardIcon"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="bottom|end"
+                            android:layout_margin="12dp"
+                            android:contentDescription="@string/favorites"
+                            android:src="@drawable/ic_heart" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/cardScan"
+                        style="@style/HomeCard"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tile_pink">
+
+                        <TextView
+                            style="@style/HomeCardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:paddingStart="16dp"
+                            android:paddingTop="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="@string/category" />
+
+                        <TextView
+                            style="@style/HomeCardSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:paddingStart="16dp"
+                            android:paddingTop="40dp"
+                            android:paddingEnd="12dp"
+                            android:text="@string/card_scan_sub" />
+
+                        <ImageView
+                            style="@style/HomeCardIcon"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="bottom|end"
+                            android:layout_margin="12dp"
+                            android:contentDescription="@string/category"
+                            android:src="@drawable/ic_list" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 中列：排行榜 / 歌名 / 歌星 / 本地 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.15"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/cardQueue"
+                    style="@style/HomeCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/tile_blue">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp">
+
+                        <TextView
+                            style="@style/HomeCardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/rank" />
+
+                        <TextView
+                            android:id="@+id/tvCardQueueSub"
+                            style="@style/HomeCardSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/card_queue_sub_empty" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/HomeCardIcon"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_margin="16dp"
+                        android:contentDescription="@string/rank"
+                        android:src="@drawable/ic_queue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardName"
+                    style="@style/HomeCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/tile_pink">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp">
+
+                        <TextView
+                            style="@style/HomeCardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/card_name" />
+
+                        <TextView
+                            style="@style/HomeCardSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/card_name_sub" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/HomeCardIcon"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_margin="16dp"
+                        android:contentDescription="@string/card_name"
+                        android:src="@drawable/ic_search" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardSinger"
+                    style="@style/HomeCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/tile_orange">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp">
+
+                        <TextView
+                            style="@style/HomeCardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/card_singer" />
+
+                        <TextView
+                            style="@style/HomeCardSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/card_singer_sub" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/HomeCardIcon"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_margin="16dp"
+                        android:contentDescription="@string/card_singer"
+                        android:src="@drawable/ic_person" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardSource"
+                    style="@style/HomeCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/tile_violet">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp">
+
+                        <TextView
+                            style="@style/HomeCardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/local" />
+
+                        <TextView
+                            android:id="@+id/tvCardSourceSub"
+                            style="@style/HomeCardSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/local_hint" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/HomeCardIcon"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_margin="16dp"
+                        android:contentDescription="@string/local"
+                        android:src="@drawable/ic_music" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 右缘竖幅：新歌榜入口（海报图裁进圆角框内，不超出边框） -->
+            <FrameLayout
+                android:id="@+id/cardNewChart"
+                android:focusable="true"
+                android:clickable="true"
+                android:clipToOutline="true"
+                android:foreground="@drawable/focus_overlay"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="4dp"
+                android:layout_weight="0.75"
+                android:background="@drawable/tile_dark">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/new_song_chart"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/new_chart_banner" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- 底部工具条：猜你想唱 … 扫码点歌 / 设置 / 退出 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnGuess"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_pill"
+                android:drawableStart="@drawable/ic_heart"
+                android:drawablePadding="7dp"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/guess_sing"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/sourceBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_pill"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/source_netease"
+                android:textColor="@color/ice"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/tvHomeHint"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/home_hint"
+                android:textColor="@color/text_hint"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/btnScan"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/focus_ring_flat"
+                android:drawableStart="@drawable/ic_qr"
+                android:drawablePadding="7dp"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/scan_order"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/btnSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/focus_ring_flat"
+                android:drawableStart="@drawable/ic_settings"
+                android:drawablePadding="7dp"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/settings"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/btnExit"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/focus_ring_flat"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/btn_exit"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
