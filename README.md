@@ -1,3 +1,5 @@
+<p align="center"><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="120" alt="LD KTV 图标"/></p>
+
 # LD KTV
 
 面向 Android TV 点歌的 KTV 应用
