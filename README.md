@@ -1,9 +1,14 @@
-<p align="center"><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="120" alt="LD KTV 图标"/></p>
+<div align="center">
+
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="120" alt="LD KTV 图标"/>
 
 # LD KTV
 
 面向 Android TV 点歌的 KTV 应用
+
 遥控器与手机网页点歌 · 多音源伴奏与逐字歌词 · 导唱气泡与小窗续播
+
+</div>
 
 ---
 

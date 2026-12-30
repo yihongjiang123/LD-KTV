@@ -1,9 +1,14 @@
-<p align="center"><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="120" alt="LD KTV icon"/></p>
+<div align="center">
+
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="120" alt="LD KTV icon"/>
 
 # LD KTV
 
 A karaoke (KTV) app for Android TV
+
 Remote-control & mobile web song picking · Multi-source accompaniment with word-by-word lyrics · Guide bubble and mini-window playback
+
+</div>
 
 ---
 
