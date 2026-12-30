@@ -1,16 +1,17 @@
 # tools
 
-开发辅助脚本目录。
+开发辅助脚本（PowerShell 7 / Windows），均在**项目根目录**下执行。
 
-- 后续用于存放构建、打包、清理缓存等辅助脚本。
-- 当前为空目录占位，暂无可执行脚本。
-
-## 手动构建
-
-在项目根目录执行：
+| 脚本 | 功能 |
+| --- | --- |
+| `build-apk.ps1` | 调用 Gradle Wrapper 执行 `assembleRelease`，并把 APK 以 `LD-KTV-<版本>.apk` 命名复制到 `download` 文件夹 |
+| `package-source.ps1` | 打包源码为 `download\LD-KTV-<版本>-源码.zip`，自动排除 `.git`、`app/build`、`.gradle`、`.idea`、`local.properties` |
+| `clean.ps1` | 清理 `app/build`、`build`、`.gradle` 构建产物 |
 
 ```
-gradlew.bat assembleRelease
+powershell -File tools\build-apk.ps1
+powershell -File tools\package-source.ps1
+powershell -File tools\clean.ps1
 ```
 
-（需已配置 Android SDK 与签名配置；APK 输出在 `app/build/outputs/apk/`）
+版本号自动读取自 `app/build.gradle.kts` 的 `versionName`。构建环境要求见 [docs/构建指南.md](../docs/构建指南.md)。
